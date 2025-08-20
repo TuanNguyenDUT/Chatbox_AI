@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbox - Trang Chủ</title>
+    <form method="POST" action="">
+        {% csrf_token %}
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .chatbox-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="hero-bg text-white py-16">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Chào Mừng Đến Với AI Chatbox</h1>
+            <p class="text-lg md:text-xl mb-6">Trò chuyện với trí tuệ nhân tạo thông minh, hỗ trợ bạn mọi lúc mọi nơi!</p>
+            <a href="/chat/" class="bg-white text-blue-600 font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-100 transition">Bắt Đầu Trò Chuyện</a>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Tại Sao Chọn AI Chatbox?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="text-xl font-semibold mb-2">Trí Tuệ Nhân Tạo Tiên Tiến</h3>
+                    <p class="text-gray-600">Sử dụng công nghệ AI hiện đại để cung cấp câu trả lời chính xác và nhanh chóng.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h3 class="text-xl font-semibold mb-2">Dễ Dàng Truy Cập</h3>
+                    <p class="text-gray-600">Trò chuyện từ bất kỳ thiết bị nào, bất kỳ lúc nào với giao diện thân thiện.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold mb-2">An Toàn & Bảo Mật</h3>
+                    <p class="text-gray-600">Dữ liệu của bạn được bảo vệ với các tiêu chuẩn bảo mật cao nhất.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 hero-bg text-white">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-3xl font-bold mb-4">Sẵn Sàng Trải Nghiệm?</h2>
+            <p class="text-lg mb-6">Tham gia ngay để khám phá sức mạnh của AI Chatbox!</p>
+            <a href="/chat/" class="bg-white text-blue-600 font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-100 transition">Thử Ngay</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto text-center px-4">
+            <p>&copy; 2025 AI Chatbox. All rights reserved.</p>
+            <p class="mt-2">Liên hệ: <a href="mailto:support@aichatbox.com" class="underline">support@aichatbox.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>

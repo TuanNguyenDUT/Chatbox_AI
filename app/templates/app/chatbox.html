@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbox - Trò Chuyện</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        #chatbox {
+            height: 500px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .message {
+            max-width: 80%;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+        .user-message {
+            background-color: #3b82f6;
+            color: white;
+            margin-left: auto;
+        }
+        .bot-message {
+            background-color: #e5e7eb;
+            color: black;
+            margin-right: auto;
+        }
+        .input-container {
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">AI Chatbox</h1>
+            <a href="/" class="text-white hover:underline">Quay lại Trang Chủ</a>
+        </div>
+    </header>
+
+    <!-- Chatbox Section -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <div id="chatbox" class="mb-4"></div>
+            <div class="input-container pt-4 flex gap-2">
+                <input type="text" id="input" class="flex-grow p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Nhập tin nhắn của bạn...">
+                <button id="send" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Gửi</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-4">
+        <div class="container mx-auto text-center px-4">
+            <p>&copy; 2025 AI Chatbox. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('input');
+            const chatbox = document.getElementById('chatbox');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            // Hiển thị tin nhắn người dùng
+            chatbox.innerHTML += `<div class="message user-message">${message}</div>`;
+            chatbox.innerHTML += `<div class="message bot-message text-gray-500">Đang xử lý...</div>`;
+            input.value = '';
+
+            try {
+                const response = await fetch('/chat/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    },
+                    body: `message=${encodeURIComponent(message)}`
+                });
+                const data = await response.json();
+                chatbox.lastElementChild.remove(); // Xóa "Đang xử lý..."
+                chatbox.innerHTML += `<div class="message bot-message">${data.response}</div>`;
+            } catch (error) {
+                chatbox.lastElementChild.remove();
+                chatbox.innerHTML += `<div class="message bot-message text-red-500">Lỗi: Không thể kết nối với AI</div>`;
+            }
+
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        // Gửi tin nhắn khi nhấn nút
+        document.getElementById('send').addEventListener('click', sendMessage);
+
+        // Gửi tin nhắn khi nhấn Enter
+        document.getElementById('input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

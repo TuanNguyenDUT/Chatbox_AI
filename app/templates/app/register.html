@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+     <link rel="stylesheet" href="{% static 'app/css/css/login_v.css' %}">
+</head>
+<body>
+    <div class="login-container">
+    <h2>Đăng ký tài khoản</h2>
+        <form method="POST">
+        {% csrf_token %}
+        <label for="username">Tên đăng nhập:</label><br>
+        <input type="text" id="username" name="username"><br><br>
+
+        <label for="password">Mật khẩu:</label><br>
+        <input type="password" id="password" name="password"><br><br>
+    <button type="submit">Đăng ký</button>
+    </form>
+    <p><a href="/">Quay lại đăng nhập</a></p>
+    </div>
+
+</body>
+</html>
+
+

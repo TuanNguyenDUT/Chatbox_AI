@@ -1,0 +1,81 @@
+/* Nền trang */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Khung form */
+.login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 300px;
+}
+
+/* Tiêu đề */
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Label */
+label {
+    display: block;
+    margin: 8px 0 5px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Input */
+input[type="text"], input[type="password"] {
+    width: 93.5%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+}
+
+/* Nút */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #2575fc;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 5px;
+}
+
+button:hover {
+    background: #1b5edb;
+}
+
+/* Link */
+a {
+    color: #2575fc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Căn giữa link tạo tài khoản */
+.form-footer {
+    text-align: center;
+    margin-top: 15px;
+}
